@@ -1,0 +1,33 @@
+# Secrets and local user state
+.env
+.env.*
+!.env.example
+config.yaml
+history.json
+*.pem
+*.key
+
+# Build artifacts and external binaries
+build/
+dist/
+Output/
+*.exe
+ffprobe*
+platform-tools/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Logs, temp files, OS, and editors
+*.log
+*.tmp
+tmp/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
