@@ -2,7 +2,7 @@
 
 Choose a folder, draw a fresh batch of videos and send it to an Android device. The native desktop app keeps a local cycle history and can inspect video metadata. No account, player integration or background service is required. ADB manages its own local server.
 
-**0.2.0 Preview.** Linux x86-64 was exercised under X11 with software OpenGL. The cross-compiled Windows x64 portable app opened and the installer ran in Wine. Windows execution and physical Android transfers still need validation. Start with disposable media and leave cleanup off.
+**0.2.1 Preview.** Linux x86-64 was exercised under X11 with software OpenGL. The Windows x64 editions were exercised on Windows 11 Pro in a QEMU/KVM guest with simulated Android storage. Physical Android transfers still need validation. Start with disposable media and leave cleanup off.
 
 ## A transfer in progress
 
@@ -17,9 +17,22 @@ These screenshots show the Linux application with generated media and a simulate
 Keep the accompanying licenses ZIP with either standalone executable. The installer, portable ZIP and DEB already include the notices. The Linux binary targets the glibc baseline of Ubuntu 22.04 and Debian 12. Neither full distribution has been tested.
 
 
-* **Linux** — Install the local package with `sudo apt install ./BRT-RandomCartoons-v0.2.0-preview-linux-x86_64.deb` or make the standalone file executable with `chmod +x BRT-RandomCartoons-v0.2.0-preview-linux-x86_64` and run `./BRT-RandomCartoons-v0.2.0-preview-linux-x86_64` from a trusted directory. This build requires glibc 2.35 or newer, a graphical session and OpenGL. Build from source on older distributions. Use your distribution packages for `adb`, `ffmpeg` and either `kdialog` or `zenity`. The library path can also be typed directly.
+* **Linux** — Install the local package with `sudo apt install ./BRT-RandomCartoons-v0.2.1-preview-linux-x86_64.deb` or make the standalone file executable with `chmod +x BRT-RandomCartoons-v0.2.1-preview-linux-x86_64` and run `./BRT-RandomCartoons-v0.2.1-preview-linux-x86_64` from a trusted directory. This build requires glibc 2.35 or newer, a graphical session and OpenGL. Build from source on older distributions. Use your distribution packages for `adb`, `ffmpeg` and either `kdialog` or `zenity`. The library path can also be typed directly.
 * **Windows** — Run the per-user setup or extract the entire portable ZIP into a writable folder. Keep portable.flag and data together with the executable. Close the app before upgrading. Replace program files only and keep data. The standalone EXE uses the installed profile unless portable.flag is present. The preview is unsigned.
-* Install a recent [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) for transfers. For optional checks obtain ffprobe through [FFmpeg's download page](https://ffmpeg.org/download.html). Put trusted executable directories on PATH, restart the app and use **Settings → Check tools**. Neither tool is bundled.
+
+## Set up tools
+
+Open **Tools** to see detected paths and versions. On a fresh profile this page opens automatically if a check fails. ADB is required to browse and transfer to Android. Only **Check videos** needs ffprobe. You can scan a local library without either tool.
+
+![First launch on Windows 11 with the Russian interface and no tools installed](docs/screenshots/windows-tools.png)
+
+* **Windows 11** — Review the linked terms. For ADB, accept the Android SDK terms if you agree. Select **Download and install** for each missing component you want. The app downloads directly from Google or Gyan, checks a pinned SHA-256 digest and tests the executable. It uses Windows curl and tar without elevation. No global PATH changes are needed.
+* **Linux** — Install the distribution packages for adb and FFmpeg. Use **Check tools** after installation.
+* **Existing installation** — Select **Choose executable** and pick the trusted adb or ffprobe binary. This runs a version check and saves the selection immediately. **Use automatic detection** clears that override. Restart after changing your environment. Keep the DLLs shipped with ADB beside it.
+
+Windows downloads live in `%LOCALAPPDATA%\BRT\RandomCartoons\data\tools` or `data\tools` beside a portable EXE. The uninstaller preserves these downloads and your profile. To remove managed tools, close the app and stop using those binaries before removing their version folders. Keep settings, state and backups intact. Do not share a portable profile or accept one from an untrusted source. Checks run the selected programs at startup.
+
+If a download fails, check network access and free space. A changed checksum stops installation. Use a newer app with reviewed hashes or choose an independently verified installation from [Google](https://developer.android.com/tools/releases/platform-tools) or [FFmpeg's Windows providers](https://ffmpeg.org/download.html). See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## First batch
 
@@ -69,6 +82,6 @@ With stable Rust and a native linker installed, run `cargo build --release --loc
 
 **Settings** shows the exact profile paths. Treat settings and state as private. They may include paths, network addresses and device identifiers. Pairing codes are never saved. For migration select **Import legacy folder** containing config.yaml and optional history.json, then review and save settings. Keep the original files. No old executable path, .env or cleanup preference is applied.
 
-See [architecture and configuration](docs/ARCHITECTURE.md), [building and testing](docs/BUILD.md), [migration review](docs/MIGRATION.md), [changes](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+See [Windows validation](docs/WINDOWS-VALIDATION.md), [architecture and configuration](docs/ARCHITECTURE.md), [building and testing](docs/BUILD.md), [migration review](docs/MIGRATION.md), [changes](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 The project code is available under the [MIT license](LICENSE).

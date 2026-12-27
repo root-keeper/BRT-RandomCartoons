@@ -8,6 +8,7 @@ mod library;
 mod process;
 #[cfg(test)]
 mod tests;
+mod tools;
 mod ui;
 use anyhow::{Context, Result, ensure};
 use library::*;
@@ -20,6 +21,7 @@ use std::{
     },
     time::{Duration, Instant},
 };
+use tools::Tool;
 
 #[derive(Default)]
 struct Progress {
@@ -45,6 +47,7 @@ impl Progress {
 }
 #[derive(Default)]
 struct View {
+    tools: Vec<tools::Status>,
     status: Message,
     listing: Option<browser::Listing>,
     log: VecDeque<Message>,
@@ -125,6 +128,9 @@ enum Action {
     Save,
     Import(PathBuf),
     Tools,
+    SetTool(Tool, Option<PathBuf>),
+    #[cfg(windows)]
+    Install(Tool),
     Browse(String, String, Option<String>),
     Language(Language),
 }
@@ -154,14 +160,14 @@ impl Paths {
         })
     }
 }
-fn work(job: &Job, action: Action, cfg: Settings, paths: &Paths) -> Result<()> {
+fn work(job: &Job, action: Action, mut cfg: Settings, paths: &Paths) -> Result<()> {
     match action {
         Action::Browse(serial, path, new) => {
             job.status(if new.is_some() { "creating" } else { "loading" });
             let adb = adb::Adb {
                 job,
                 serial: &serial,
-                tool: "adb",
+                tool: &Tool::Adb.resolve(&cfg, paths)?,
             };
             let listing = adb.list(&path, new.as_deref())?;
             if let Some(name) = new {
@@ -177,36 +183,43 @@ fn work(job: &Job, action: Action, cfg: Settings, paths: &Paths) -> Result<()> {
             return Ok(());
         }
         Action::Refresh | Action::Connect | Action::Pair(..) => {
+            let tool = Tool::Adb.resolve(&cfg, paths)?;
             job.status("checking_device");
             job.view.lock().unwrap().devices.clear();
             if let Action::Pair(port, code) = action {
-                adb::connect(job, &cfg, Some((port, code)))?;
+                adb::connect(job, &tool, &cfg, Some((port, code)))?;
                 job.log("paired");
             } else if matches!(action, Action::Connect) {
-                adb::connect(job, &cfg, None)?;
+                adb::connect(job, &tool, &cfg, None)?;
             }
-            let devices = adb::devices(job)?;
+            let devices = adb::devices(job, &tool)?;
             job.log(msg!("devices", devices.len()));
             job.view.lock().unwrap().devices = devices;
             return Ok(());
         }
-        Action::Tools => {
-            for (tool, arg) in [("adb", "version"), ("ffprobe", "-version")] {
-                let mut c = process::command(tool);
-                c.arg(arg);
-                match process::run(job, c, None, 10) {
-                    Ok((s, _)) => {
-                        if let Some(line) = s.lines().next() {
-                            job.log(line.to_string())
-                        } else {
-                            job.log("unknown_version")
-                        }
-                    }
-                    Err(e) => job.log(Message::error(&e)),
-                }
-                job.check()?;
+        Action::Tools => return tools::inspect(job, &cfg, paths),
+        #[cfg(windows)]
+        Action::Install(tool) => {
+            tool.install(job, paths)?;
+            return work(job, Action::SetTool(tool, None), cfg, paths);
+        }
+        Action::SetTool(tool, path) => {
+            if let Some(p) = &path {
+                tool.version(job, p)?;
             }
-            return Ok(());
+            let mut saved: Settings = read(&paths.config)?;
+            *tool.setting(&mut saved) = path.clone();
+            atomic(&paths.config, &saved)?;
+            *tool.setting(&mut cfg) = path;
+            let mut view = job.view.lock().unwrap();
+            view.config = Some(cfg.clone());
+            view.tools.clear();
+            if tool == Tool::Adb {
+                view.devices.clear();
+                view.listing = None;
+            }
+            drop(view);
+            return tools::inspect(job, &cfg, paths);
         }
         Action::Save => {
             atomic(&paths.config, &cfg)?;
@@ -216,6 +229,8 @@ fn work(job: &Job, action: Action, cfg: Settings, paths: &Paths) -> Result<()> {
         Action::Import(dir) => {
             let (mut new, h) = import(&dir)?;
             new.language = cfg.language;
+            new.adb_path = cfg.adb_path;
+            new.ffprobe_path = cfg.ffprobe_path;
             if adb::destination(&new.destination).is_err() {
                 new.destination = Settings::default().destination;
                 job.log("legacy_path")
@@ -238,7 +253,7 @@ fn work(job: &Job, action: Action, cfg: Settings, paths: &Paths) -> Result<()> {
             let a = adb::Adb {
                 job,
                 serial: &serial,
-                tool: "adb",
+                tool: &Tool::Adb.resolve(&cfg, paths)?,
             };
             job.status("pending_check");
             a.transfer(&cfg, &[], String::new(), &paths.state, false, true)?;
@@ -266,9 +281,10 @@ fn work(job: &Job, action: Action, cfg: Settings, paths: &Paths) -> Result<()> {
     job.log(msg!("video_count", all.len()));
     match action {
         Action::Send(serial, clean) => {
+            let tool = Tool::Adb.resolve(&cfg, paths)?;
             job.status("storage_check");
             ensure!(
-                adb::devices(job)?
+                adb::devices(job, &tool)?
                     .iter()
                     .any(|d| d.serial == serial && d.status == "device" && d.wifi == cfg.wifi),
                 "device_missing"
@@ -276,20 +292,19 @@ fn work(job: &Job, action: Action, cfg: Settings, paths: &Paths) -> Result<()> {
             let a = adb::Adb {
                 job,
                 serial: &serial,
-                tool: "adb",
+                tool: &tool,
             };
             a.transfer(&cfg, &all, base.clone(), &paths.state, clean, false)?;
             summary()?;
         }
         Action::Probe => {
-            let mut cmd = process::command("ffprobe");
-            cmd.arg("-version");
-            process::run(job, cmd, None, 10)?;
+            let probe = Tool::Probe.resolve(&cfg, paths)?;
+            Tool::Probe.version(job, probe.as_ref())?;
             let mut issues = 0;
             for (i, v) in all.iter().enumerate() {
                 job.check()?;
                 job.status(msg!("checking", (i + 1), all.len(), v.id));
-                match process::probe(job, v) {
+                match process::probe(job, &probe, v) {
                     Ok(()) => job.log(msg!("metadata_ok", v.id)),
                     Err(e) => {
                         job.check()?;
@@ -306,6 +321,7 @@ fn work(job: &Job, action: Action, cfg: Settings, paths: &Paths) -> Result<()> {
 }
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
+        centered: cfg!(windows),
         viewport: eframe::egui::ViewportBuilder::default()
             .with_icon(
                 eframe::icon_data::from_png_bytes(include_bytes!("../packaging/icon.png"))

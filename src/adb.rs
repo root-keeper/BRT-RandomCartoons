@@ -31,16 +31,16 @@ pub fn parse_devices(text: &str) -> Vec<Device> {
         })
         .collect()
 }
-pub fn devices(job: &Job) -> Result<Vec<Device>> {
-    let mut c = command("adb");
+pub fn devices(job: &Job, tool: &str) -> Result<Vec<Device>> {
+    let mut c = command(tool);
     c.args(["devices", "-l"]);
     Ok(parse_devices(&run(job, c, None, 20)?.0))
 }
-pub fn connect(job: &Job, cfg: &Settings, pair: Option<(u16, String)>) -> Result<()> {
+pub fn connect(job: &Job, tool: &str, cfg: &Settings, pair: Option<(u16, String)>) -> Result<()> {
     let host = cfg.host.parse::<std::net::IpAddr>().context("ip")?;
     let port = pair.as_ref().map_or(cfg.port, |p| p.0);
     ensure!(port > 0, "invalid_port");
-    let mut c = command("adb");
+    let mut c = command(tool);
     c.arg(if pair.is_some() { "pair" } else { "connect" })
         .arg(std::net::SocketAddr::new(host, port).to_string());
     let expected = if let Some((_, code)) = pair {

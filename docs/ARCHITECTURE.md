@@ -1,11 +1,12 @@
 # Architecture and data model
 
-One Rust executable runs an eframe/egui window with the glow renderer. The platform supplies OpenGL and scale information. The system theme is the default. Appearance controls are session-only. The main thread draws the UI and opens the modal source chooser. One worker serializes active jobs. A short-lived input writer and two output readers prevent process pipe deadlocks. Each captured stream is capped at 64 KiB and drained beyond the cap. A cancellation flag stops traversal and terminates the current client process. Closing during work requests cancellation first.
+One Rust executable runs an eframe/egui window with glow/OpenGL on Linux and wgpu/Direct3D 12 on Windows. The Windows path supports software rendering in the tested VM. The system theme is the default. Appearance controls are session-only. The main thread draws the UI and opens the modal source chooser. One worker serializes active jobs. A short-lived input writer and two output readers prevent process pipe deadlocks. Each captured stream is capped at 64 KiB and drained beyond the cap. A cancellation flag stops traversal and terminates the current client process. Closing during work requests cancellation first.
 
 * `library.rs` owns traversal, draws, migration and JSON persistence.
 * `adb.rs` owns connection commands, path policy, staging, publication and cleanup.
 * `browser.rs` lists shared storage, checks path components and capacity, and creates individual folders on explicit request. Both navigation and transfer use this path policy.
 * `i18n.rs` resolves messages from embedded English and Russian resources and applies count-dependent forms at display time.
+* `tools.rs` resolves external commands, checks versions and reports per-tool status. `tools/windows.rs` manages downloads.
 * `process.rs` supervises child processes, timeouts and ffprobe.
 * `main.rs` dispatches jobs, maintains one progress snapshot and keeps the last 500 activity messages (512 characters each). There is no disk log.
 * `ui.rs` renders the current snapshot and initiates actions. A profile lock excludes a second writer.
@@ -16,6 +17,7 @@ Linux uses `$XDG_CONFIG_HOME/randomcartoons/settings.json` and `$XDG_STATE_HOME/
 
 | JSON field | Meaning |
 |---|---|
+| adb_path, ffprobe_path | Optional trusted absolute executable paths. Set independently after a successful version check. |
 | source | Library directory |
 | count | Files per batch, default 20 |
 | destination | Shared storage path under /sdcard or /storage/<volume-id>. The /storage/emulated/0 alias is normalized. |
@@ -24,6 +26,12 @@ Linux uses `$XDG_CONFIG_HOME/randomcartoons/settings.json` and `$XDG_STATE_HOME/
 | wifi, host, port | Transport preference, numeric IP and connection port. Default USB and port 5555. |
 
 Import reads source_dir (or source), android.host, android.port, android.destination_dir (or destination), selection.count (or default_count) and a sibling history_file (default history.json). Paths must be accessible on the current system. If moving across operating systems, edit a copy of the YAML first. History import writes a new library entry immediately and refuses to replace existing history. Review imported settings before saving. Unsupported destinations revert to the dedicated app directory. Original files stay untouched.
+
+## External tools
+
+A manual override takes precedence. An invalid override stays visible until corrected or cleared. Windows checks the versioned profile directory next. For ADB it also tries platform-tools below ANDROID_HOME, ANDROID_SDK_ROOT and the per-user Android SDK. Finally both platforms search absolute PATH entries. All actions pass resolved paths directly to the process supervisor. Windows clients use CREATE_NO_WINDOW. Legacy import retains current tool choices.
+
+On explicit installation, system curl downloads a fixed HTTPS archive into a temporary directory on the destination volume. The worker checks SHA-256 before invoking system tar. It keeps Platform-Tools intact and extracts only ffprobe and LICENSE from Gyan. It checks the staged tool's version before renaming the directory. Existing tool directories are never overwritten. Cancel or failure drops staging files. An abrupt process exit can leave temporary files. Managed binaries are trusted profile data after installation.
 
 ## Android storage and localization
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1-preview — Pre-release
+
+* Add a bilingual Tools page with detected versions, saved executable overrides and verified per-user downloads for Windows.
+* Use Direct3D 12 on Windows to support guests with limited OpenGL. Center the initial window on Windows.
+* Report missing tools separately and keep the previous selection if validation fails.
+
 ## v0.2.0-preview — Pre-release
 
 * Browse Android folders and removable storage over ADB, create a folder and select a destination.

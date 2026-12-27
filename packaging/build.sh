@@ -5,8 +5,8 @@ export RUSTFLAGS="--remap-path-prefix=$PWD=/build/randomcartoons --remap-path-pr
 bash packaging/linux.sh
 cargo build --locked --release --target x86_64-pc-windows-gnu
 python3 packaging/notices.py
-out=dist/v0.2.0-preview
-base=BRT-RandomCartoons-v0.2.0-preview
+out=dist/v0.2.1-preview
+base=BRT-RandomCartoons-v0.2.1-preview
 linux=$base-linux-x86_64
 windows=$base-windows-x86_64
 mkdir -p "$out"
@@ -19,7 +19,7 @@ cp "target/release/$name" "$out/$linux"
 mkdir -p "$stage/portable"
 cp -r "$win" README.md LICENSE CHANGELOG.md THIRD_PARTY_NOTICES.md target/legal "$stage/portable/"
 mkdir "$stage/portable/docs"
-cp docs/{ARCHITECTURE,BUILD,DEPENDENCIES,MIGRATION}.md "$stage/portable/docs/"
+cp docs/{ARCHITECTURE,BUILD,DEPENDENCIES,MIGRATION,WINDOWS-VALIDATION}.md "$stage/portable/docs/"
 touch "$stage/portable/portable.flag"
 cp -r docs/screenshots "$stage/portable/docs/"
 root=$PWD
@@ -46,7 +46,7 @@ cat LICENSE THIRD_PARTY_NOTICES.md >"$doc/copyright"
 glibc=$(objdump -T "$out/$linux" | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1)
 cat >"$deb/DEBIAN/control" <<CONTROL
 Package: $name
-Version: 0.2.0~preview
+Version: 0.2.1~preview
 Architecture: amd64
 Maintainer: BRT RandomCartoons contributors <noreply@users.noreply.github.com>
 Section: video

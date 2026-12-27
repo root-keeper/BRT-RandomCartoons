@@ -35,6 +35,8 @@ with open("docs/DEPENDENCIES.md", "w") as inventory, (dest / "crates.txt").open(
         if not files:
             if "Apache-2.0" in p["license"]:
                 files.append(Path("/usr/share/common-licenses/Apache-2.0"))
+            elif p["license"] == "CC0-1.0":
+                files.append(Path("/usr/share/common-licenses/CC0-1.0"))
             elif p["license"] == "BSL-1.0":
                 files.append(Path("/usr/share/common-licenses/BSL-1.0"))
             else:

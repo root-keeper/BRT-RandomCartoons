@@ -14,13 +14,13 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [anstyle 1.0.15](https://crates.io/crates/anstyle/1.0.15) | LW | MIT OR Apache-2.0 |
 | [anyhow 1.0.105](https://crates.io/crates/anyhow/1.0.105) | LW | MIT OR Apache-2.0 |
 | [arboard 3.7.0](https://crates.io/crates/arboard/3.7.0) | LW | MIT OR Apache-2.0 |
-| [arrayvec 0.7.9](https://crates.io/crates/arrayvec/0.7.9) | - | MIT OR Apache-2.0 |
+| [arrayvec 0.7.9](https://crates.io/crates/arrayvec/0.7.9) | W | MIT OR Apache-2.0 |
 | [as-raw-xcb-connection 1.0.1](https://crates.io/crates/as-raw-xcb-connection/1.0.1) | L | MIT OR Apache-2.0 |
 | [atomic-waker 1.1.2](https://crates.io/crates/atomic-waker/1.1.2) | - | Apache-2.0 OR MIT |
 | [autocfg 1.5.2](https://crates.io/crates/autocfg/1.5.2) | LW | Apache-2.0 OR MIT |
 | [base64 0.23.1](https://crates.io/crates/base64/0.23.1) | LW | MIT OR Apache-2.0 |
-| [bit-set 0.8.0](https://crates.io/crates/bit-set/0.8.0) | - | Apache-2.0 OR MIT |
-| [bit-vec 0.8.0](https://crates.io/crates/bit-vec/0.8.0) | - | Apache-2.0 OR MIT |
+| [bit-set 0.8.0](https://crates.io/crates/bit-set/0.8.0) | W | Apache-2.0 OR MIT |
+| [bit-vec 0.8.0](https://crates.io/crates/bit-vec/0.8.0) | W | Apache-2.0 OR MIT |
 | [bitflags 1.3.2](https://crates.io/crates/bitflags/1.3.2) | - | MIT/Apache-2.0 |
 | [bitflags 2.13.2](https://crates.io/crates/bitflags/2.13.2) | LW | MIT OR Apache-2.0 |
 | [block-buffer 0.10.4](https://crates.io/crates/block-buffer/0.10.4) | LW | MIT OR Apache-2.0 |
@@ -39,7 +39,7 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [cfg_aliases 0.2.2](https://crates.io/crates/cfg_aliases/0.2.2) | LW | MIT |
 | [cgl 0.3.2](https://crates.io/crates/cgl/0.3.2) | - | MIT / Apache-2.0 |
 | [clipboard-win 5.5.1](https://crates.io/crates/clipboard-win/5.5.1) | W | BSL-1.0 |
-| [codespan-reporting 0.12.0](https://crates.io/crates/codespan-reporting/0.12.0) | - | Apache-2.0 |
+| [codespan-reporting 0.12.0](https://crates.io/crates/codespan-reporting/0.12.0) | W | Apache-2.0 |
 | [concurrent-queue 2.5.0](https://crates.io/crates/concurrent-queue/2.5.0) | - | Apache-2.0 OR MIT |
 | [core-foundation 0.9.4](https://crates.io/crates/core-foundation/0.9.4) | - | MIT OR Apache-2.0 |
 | [core-foundation-sys 0.8.7](https://crates.io/crates/core-foundation-sys/0.8.7) | - | MIT OR Apache-2.0 |
@@ -65,15 +65,15 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [ecolor 0.33.3](https://crates.io/crates/ecolor/0.33.3) | LW | MIT OR Apache-2.0 |
 | [eframe 0.33.3](https://crates.io/crates/eframe/0.33.3) | LW | MIT OR Apache-2.0 |
 | [egui 0.33.3](https://crates.io/crates/egui/0.33.3) | LW | MIT OR Apache-2.0 |
-| [egui-wgpu 0.33.3](https://crates.io/crates/egui-wgpu/0.33.3) | - | MIT OR Apache-2.0 |
+| [egui-wgpu 0.33.3](https://crates.io/crates/egui-wgpu/0.33.3) | W | MIT OR Apache-2.0 |
 | [egui-winit 0.33.3](https://crates.io/crates/egui-winit/0.33.3) | LW | MIT OR Apache-2.0 |
-| [egui_glow 0.33.3](https://crates.io/crates/egui_glow/0.33.3) | LW | MIT OR Apache-2.0 |
+| [egui_glow 0.33.3](https://crates.io/crates/egui_glow/0.33.3) | L | MIT OR Apache-2.0 |
 | [emath 0.33.3](https://crates.io/crates/emath/0.33.3) | LW | MIT OR Apache-2.0 |
 | [encoding_rs 0.8.44](https://crates.io/crates/encoding_rs/0.8.44) | LW | (Apache-2.0 OR MIT) AND BSD-3-Clause |
 | [encoding_rs_io 0.1.8](https://crates.io/crates/encoding_rs_io/0.1.8) | LW | MIT OR Apache-2.0 |
 | [epaint 0.33.3](https://crates.io/crates/epaint/0.33.3) | LW | MIT OR Apache-2.0 |
 | [epaint_default_fonts 0.33.3](https://crates.io/crates/epaint_default_fonts/0.33.3) | LW | (MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0 |
-| [equivalent 1.0.3](https://crates.io/crates/equivalent/1.0.3) | - | Apache-2.0 OR MIT |
+| [equivalent 1.0.3](https://crates.io/crates/equivalent/1.0.3) | W | Apache-2.0 OR MIT |
 | [errno 0.3.15](https://crates.io/crates/errno/0.3.15) | - | MIT OR Apache-2.0 |
 | [error-code 3.4.1](https://crates.io/crates/error-code/3.4.1) | W | BSL-1.0 |
 | [fastrand 2.5.0](https://crates.io/crates/fastrand/2.5.0) | LW | Apache-2.0 OR MIT |
@@ -81,7 +81,7 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [fdeflate 0.3.7](https://crates.io/crates/fdeflate/0.3.7) | LW | MIT OR Apache-2.0 |
 | [find-msvc-tools 0.1.18](https://crates.io/crates/find-msvc-tools/0.1.18) | L | MIT OR Apache-2.0 |
 | [flate2 1.1.11](https://crates.io/crates/flate2/1.1.11) | LW | MIT OR Apache-2.0 |
-| [foldhash 0.2.0](https://crates.io/crates/foldhash/0.2.0) | - | Zlib |
+| [foldhash 0.2.0](https://crates.io/crates/foldhash/0.2.0) | W | Zlib |
 | [foreign-types 0.5.0](https://crates.io/crates/foreign-types/0.5.0) | - | MIT/Apache-2.0 |
 | [foreign-types-macros 0.2.4](https://crates.io/crates/foreign-types-macros/0.2.4) | - | MIT/Apache-2.0 |
 | [foreign-types-shared 0.3.1](https://crates.io/crates/foreign-types-shared/0.3.1) | - | MIT/Apache-2.0 |
@@ -93,19 +93,20 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [gethostname 1.1.0](https://crates.io/crates/gethostname/1.1.0) | L | Apache-2.0 |
 | [getrandom 0.3.4](https://crates.io/crates/getrandom/0.3.4) | LW | MIT OR Apache-2.0 |
 | [getrandom 0.4.4](https://crates.io/crates/getrandom/0.4.4) | LW | MIT OR Apache-2.0 |
-| [gl_generator 0.14.0](https://crates.io/crates/gl_generator/0.14.0) | LW | Apache-2.0 |
-| [glow 0.16.0](https://crates.io/crates/glow/0.16.0) | LW | MIT OR Apache-2.0 OR Zlib |
-| [glutin 0.32.3](https://crates.io/crates/glutin/0.32.3) | LW | Apache-2.0 |
-| [glutin-winit 0.5.0](https://crates.io/crates/glutin-winit/0.5.0) | LW | MIT |
-| [glutin_egl_sys 0.7.1](https://crates.io/crates/glutin_egl_sys/0.7.1) | LW | Apache-2.0 |
+| [gl_generator 0.14.0](https://crates.io/crates/gl_generator/0.14.0) | L | Apache-2.0 |
+| [glow 0.16.0](https://crates.io/crates/glow/0.16.0) | L | MIT OR Apache-2.0 OR Zlib |
+| [glutin 0.32.3](https://crates.io/crates/glutin/0.32.3) | L | Apache-2.0 |
+| [glutin-winit 0.5.0](https://crates.io/crates/glutin-winit/0.5.0) | L | MIT |
+| [glutin_egl_sys 0.7.1](https://crates.io/crates/glutin_egl_sys/0.7.1) | L | Apache-2.0 |
 | [glutin_glx_sys 0.6.1](https://crates.io/crates/glutin_glx_sys/0.6.1) | L | Apache-2.0 |
-| [glutin_wgl_sys 0.6.1](https://crates.io/crates/glutin_wgl_sys/0.6.1) | W | Apache-2.0 |
+| [glutin_wgl_sys 0.6.1](https://crates.io/crates/glutin_wgl_sys/0.6.1) | - | Apache-2.0 |
+| [gpu-allocator 0.27.0](https://crates.io/crates/gpu-allocator/0.27.0) | W | MIT OR Apache-2.0 |
 | [granit-parser 3.1.1](https://crates.io/crates/granit-parser/3.1.1) | LW | MIT OR Apache-2.0 |
-| [half 2.7.1](https://crates.io/crates/half/2.7.1) | - | MIT OR Apache-2.0 |
-| [hashbrown 0.16.1](https://crates.io/crates/hashbrown/0.16.1) | - | MIT OR Apache-2.0 |
-| [hashbrown 0.17.2](https://crates.io/crates/hashbrown/0.17.2) | - | MIT OR Apache-2.0 |
+| [half 2.7.1](https://crates.io/crates/half/2.7.1) | W | MIT OR Apache-2.0 |
+| [hashbrown 0.16.1](https://crates.io/crates/hashbrown/0.16.1) | W | MIT OR Apache-2.0 |
+| [hashbrown 0.17.2](https://crates.io/crates/hashbrown/0.17.2) | W | MIT OR Apache-2.0 |
 | [hermit-abi 0.5.3](https://crates.io/crates/hermit-abi/0.5.3) | - | MIT OR Apache-2.0 |
-| [hexf-parse 0.2.1](https://crates.io/crates/hexf-parse/0.2.1) | - | CC0-1.0 |
+| [hexf-parse 0.2.1](https://crates.io/crates/hexf-parse/0.2.1) | W | CC0-1.0 |
 | [icu_collections 2.4.0](https://crates.io/crates/icu_collections/2.4.0) | LW | Unicode-3.0 |
 | [icu_locale_core 2.4.0](https://crates.io/crates/icu_locale_core/2.4.0) | LW | Unicode-3.0 |
 | [icu_normalizer 2.4.0](https://crates.io/crates/icu_normalizer/2.4.0) | LW | Unicode-3.0 |
@@ -116,7 +117,7 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [idna 1.1.0](https://crates.io/crates/idna/1.1.0) | LW | MIT OR Apache-2.0 |
 | [idna_adapter 1.2.2](https://crates.io/crates/idna_adapter/1.2.2) | LW | Apache-2.0 OR MIT |
 | [image 0.25.10](https://crates.io/crates/image/0.25.10) | LW | MIT OR Apache-2.0 |
-| [indexmap 2.15.0](https://crates.io/crates/indexmap/2.15.0) | - | Apache-2.0 OR MIT |
+| [indexmap 2.15.0](https://crates.io/crates/indexmap/2.15.0) | W | Apache-2.0 OR MIT |
 | [itoa 1.0.19](https://crates.io/crates/itoa/1.0.19) | LW | MIT OR Apache-2.0 |
 | [jni 0.22.5](https://crates.io/crates/jni/0.22.5) | - | MIT OR Apache-2.0 |
 | [jni-macros 0.22.5](https://crates.io/crates/jni-macros/0.22.5) | - | MIT OR Apache-2.0 |
@@ -125,10 +126,10 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [jni-sys-macros 0.4.1](https://crates.io/crates/jni-sys-macros/0.4.1) | - | MIT OR Apache-2.0 |
 | [jobserver 0.1.36](https://crates.io/crates/jobserver/0.1.36) | - | MIT OR Apache-2.0 |
 | [js-sys 0.3.108](https://crates.io/crates/js-sys/0.3.108) | - | MIT OR Apache-2.0 |
-| [khronos_api 3.1.0](https://crates.io/crates/khronos_api/3.1.0) | LW | Apache-2.0 |
+| [khronos_api 3.1.0](https://crates.io/crates/khronos_api/3.1.0) | L | Apache-2.0 |
 | [libc 0.2.192](https://crates.io/crates/libc/0.2.192) | L | MIT OR Apache-2.0 |
 | [libloading 0.8.9](https://crates.io/crates/libloading/0.8.9) | LW | ISC |
-| [libm 0.2.16](https://crates.io/crates/libm/0.2.16) | - | MIT |
+| [libm 0.2.16](https://crates.io/crates/libm/0.2.16) | W | MIT |
 | [libredox 0.1.25](https://crates.io/crates/libredox/0.1.25) | - | MIT |
 | [linux-raw-sys 0.4.15](https://crates.io/crates/linux-raw-sys/0.4.15) | L | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | [linux-raw-sys 0.12.1](https://crates.io/crates/linux-raw-sys/0.12.1) | L | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
@@ -138,12 +139,12 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [log 0.4.35](https://crates.io/crates/log/0.4.35) | LW | MIT OR Apache-2.0 |
 | [memchr 2.8.4](https://crates.io/crates/memchr/2.8.4) | LW | Unlicense OR MIT |
 | [memmap2 0.9.12](https://crates.io/crates/memmap2/0.9.12) | L | MIT OR Apache-2.0 |
-| [memoffset 0.9.1](https://crates.io/crates/memoffset/0.9.1) | LW | MIT |
+| [memoffset 0.9.1](https://crates.io/crates/memoffset/0.9.1) | L | MIT |
 | [miniz_oxide 0.8.9](https://crates.io/crates/miniz_oxide/0.8.9) | LW | MIT OR Zlib OR Apache-2.0 |
 | [miniz_oxide 0.9.1](https://crates.io/crates/miniz_oxide/0.9.1) | LW | MIT OR Zlib OR Apache-2.0 |
 | [moxcms 0.8.2](https://crates.io/crates/moxcms/0.8.2) | LW | BSD-3-Clause OR Apache-2.0 |
 | [multiversion_no_op 1.0.0](https://crates.io/crates/multiversion_no_op/1.0.0) | LW | Apache-2.0 OR MIT |
-| [naga 27.0.3](https://crates.io/crates/naga/27.0.3) | - | MIT OR Apache-2.0 |
+| [naga 27.0.3](https://crates.io/crates/naga/27.0.3) | W | MIT OR Apache-2.0 |
 | [ndk 0.9.0](https://crates.io/crates/ndk/0.9.0) | - | MIT OR Apache-2.0 |
 | [ndk-context 0.1.1](https://crates.io/crates/ndk-context/0.1.1) | - | MIT OR Apache-2.0 |
 | [ndk-sys 0.6.0+11769913](https://crates.io/crates/ndk-sys/0.6.0+11769913) | - | MIT OR Apache-2.0 |
@@ -177,6 +178,7 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [once_cell 1.21.4](https://crates.io/crates/once_cell/1.21.4) | LW | MIT OR Apache-2.0 |
 | [option-ext 0.2.0](https://crates.io/crates/option-ext/0.2.0) | LW | MPL-2.0 |
 | [orbclient 0.3.55](https://crates.io/crates/orbclient/0.3.55) | - | MIT |
+| [ordered-float 5.5.1](https://crates.io/crates/ordered-float/5.5.1) | W | MIT |
 | [owned_ttf_parser 0.25.3](https://crates.io/crates/owned_ttf_parser/0.25.3) | LW | Apache-2.0 |
 | [parking_lot 0.12.5](https://crates.io/crates/parking_lot/0.12.5) | LW | MIT OR Apache-2.0 |
 | [parking_lot_core 0.9.12](https://crates.io/crates/parking_lot_core/0.9.12) | LW | MIT OR Apache-2.0 |
@@ -188,10 +190,12 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [plain 0.2.3](https://crates.io/crates/plain/0.2.3) | - | MIT/Apache-2.0 |
 | [png 0.18.1](https://crates.io/crates/png/0.18.1) | LW | MIT OR Apache-2.0 |
 | [polling 3.12.0](https://crates.io/crates/polling/3.12.0) | L | Apache-2.0 OR MIT |
+| [pollster 0.4.0](https://crates.io/crates/pollster/0.4.0) | W | Apache-2.0/MIT |
 | [portable-atomic 1.15.0](https://crates.io/crates/portable-atomic/1.15.0) | - | Apache-2.0 OR MIT |
 | [portable-atomic-util 0.2.8](https://crates.io/crates/portable-atomic-util/0.2.8) | - | Apache-2.0 OR MIT |
 | [potential_utf 0.1.6](https://crates.io/crates/potential_utf/0.1.6) | LW | Unicode-3.0 |
 | [ppv-lite86 0.2.21](https://crates.io/crates/ppv-lite86/0.2.21) | LW | MIT OR Apache-2.0 |
+| [presser 0.3.1](https://crates.io/crates/presser/0.3.1) | W | MIT OR Apache-2.0 |
 | [proc-macro-crate 3.5.0](https://crates.io/crates/proc-macro-crate/3.5.0) | - | MIT OR Apache-2.0 |
 | [proc-macro2 1.0.112](https://crates.io/crates/proc-macro2/1.0.112) | LW | MIT OR Apache-2.0 |
 | [profiling 1.0.18](https://crates.io/crates/profiling/1.0.18) | LW | MIT OR Apache-2.0 |
@@ -204,15 +208,16 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [rand 0.9.5](https://crates.io/crates/rand/0.9.5) | LW | MIT OR Apache-2.0 |
 | [rand_chacha 0.9.0](https://crates.io/crates/rand_chacha/0.9.0) | LW | MIT OR Apache-2.0 |
 | [rand_core 0.9.5](https://crates.io/crates/rand_core/0.9.5) | LW | MIT OR Apache-2.0 |
+| [range-alloc 0.1.5](https://crates.io/crates/range-alloc/0.1.5) | W | MIT OR Apache-2.0 |
 | [raw-window-handle 0.6.2](https://crates.io/crates/raw-window-handle/0.6.2) | LW | MIT OR Apache-2.0 OR Zlib |
 | [redox_syscall 0.4.1](https://crates.io/crates/redox_syscall/0.4.1) | - | MIT |
 | [redox_syscall 0.5.18](https://crates.io/crates/redox_syscall/0.5.18) | - | MIT |
 | [redox_syscall 0.9.5](https://crates.io/crates/redox_syscall/0.9.5) | - | MIT |
 | [redox_users 0.5.3](https://crates.io/crates/redox_users/0.5.3) | - | MIT |
-| [renderdoc-sys 1.1.0](https://crates.io/crates/renderdoc-sys/1.1.0) | - | MIT OR Apache-2.0 |
+| [renderdoc-sys 1.1.0](https://crates.io/crates/renderdoc-sys/1.1.0) | W | MIT OR Apache-2.0 |
 | [rfd 0.15.4](https://crates.io/crates/rfd/0.15.4) | W | MIT |
-| [rustc-hash 1.1.0](https://crates.io/crates/rustc-hash/1.1.0) | - | Apache-2.0/MIT |
-| [rustc-hash 2.1.5](https://crates.io/crates/rustc-hash/2.1.5) | - | Apache-2.0 OR MIT |
+| [rustc-hash 1.1.0](https://crates.io/crates/rustc-hash/1.1.0) | W | Apache-2.0/MIT |
+| [rustc-hash 2.1.5](https://crates.io/crates/rustc-hash/2.1.5) | W | Apache-2.0 OR MIT |
 | [rustc_version 0.4.1](https://crates.io/crates/rustc_version/0.4.1) | - | MIT OR Apache-2.0 |
 | [rustix 0.38.44](https://crates.io/crates/rustix/0.38.44) | L | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | [rustix 1.1.7](https://crates.io/crates/rustix/1.1.7) | L | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
@@ -240,15 +245,15 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [smol_str 0.2.2](https://crates.io/crates/smol_str/0.2.2) | LW | MIT OR Apache-2.0 |
 | [stable_deref_trait 1.2.1](https://crates.io/crates/stable_deref_trait/1.2.1) | LW | MIT OR Apache-2.0 |
 | [static_assertions 1.1.0](https://crates.io/crates/static_assertions/1.1.0) | LW | MIT OR Apache-2.0 |
-| [syn 2.0.119](https://crates.io/crates/syn/2.0.119) | L | MIT OR Apache-2.0 |
+| [syn 2.0.119](https://crates.io/crates/syn/2.0.119) | LW | MIT OR Apache-2.0 |
 | [syn 3.0.10](https://crates.io/crates/syn/3.0.10) | LW | MIT OR Apache-2.0 |
 | [synstructure 0.14.0](https://crates.io/crates/synstructure/0.14.0) | LW | MIT |
 | [sys-locale 0.3.2](https://crates.io/crates/sys-locale/0.3.2) | LW | MIT OR Apache-2.0 |
 | [tempfile 3.27.0](https://crates.io/crates/tempfile/3.27.0) | LW | MIT OR Apache-2.0 |
-| [thiserror 1.0.69](https://crates.io/crates/thiserror/1.0.69) | L | MIT OR Apache-2.0 |
-| [thiserror 2.0.24](https://crates.io/crates/thiserror/2.0.24) | L | MIT OR Apache-2.0 |
-| [thiserror-impl 1.0.69](https://crates.io/crates/thiserror-impl/1.0.69) | L | MIT OR Apache-2.0 |
-| [thiserror-impl 2.0.24](https://crates.io/crates/thiserror-impl/2.0.24) | L | MIT OR Apache-2.0 |
+| [thiserror 1.0.69](https://crates.io/crates/thiserror/1.0.69) | LW | MIT OR Apache-2.0 |
+| [thiserror 2.0.24](https://crates.io/crates/thiserror/2.0.24) | LW | MIT OR Apache-2.0 |
+| [thiserror-impl 1.0.69](https://crates.io/crates/thiserror-impl/1.0.69) | LW | MIT OR Apache-2.0 |
+| [thiserror-impl 2.0.24](https://crates.io/crates/thiserror-impl/2.0.24) | LW | MIT OR Apache-2.0 |
 | [tiff 0.11.3](https://crates.io/crates/tiff/0.11.3) | - | MIT |
 | [tinystr 0.8.5](https://crates.io/crates/tinystr/0.8.5) | LW | Unicode-3.0 |
 | [tokio 1.55.0](https://crates.io/crates/tokio/1.55.0) | - | MIT |
@@ -258,7 +263,7 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [tracing 0.1.45](https://crates.io/crates/tracing/0.1.45) | LW | MIT |
 | [tracing-core 0.1.37](https://crates.io/crates/tracing-core/0.1.37) | LW | MIT |
 | [ttf-parser 0.25.1](https://crates.io/crates/ttf-parser/0.25.1) | LW | MIT OR Apache-2.0 |
-| [type-map 0.5.1](https://crates.io/crates/type-map/0.5.1) | - | MIT/Apache-2.0 |
+| [type-map 0.5.1](https://crates.io/crates/type-map/0.5.1) | W | MIT/Apache-2.0 |
 | [typenum 1.20.1](https://crates.io/crates/typenum/1.20.1) | LW | MIT OR Apache-2.0 |
 | [unicode-ident 1.0.27](https://crates.io/crates/unicode-ident/1.0.27) | LW | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | [unicode-segmentation 1.14.0](https://crates.io/crates/unicode-segmentation/1.14.0) | LW | MIT OR Apache-2.0 |
@@ -289,15 +294,21 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [web-time 1.1.0](https://crates.io/crates/web-time/1.1.0) | LW | MIT OR Apache-2.0 |
 | [webbrowser 1.2.9](https://crates.io/crates/webbrowser/1.2.9) | LW | MIT OR Apache-2.0 |
 | [weezl 0.1.12](https://crates.io/crates/weezl/0.1.12) | - | MIT OR Apache-2.0 |
-| [wgpu 27.0.1](https://crates.io/crates/wgpu/27.0.1) | - | MIT OR Apache-2.0 |
-| [wgpu-core 27.0.3](https://crates.io/crates/wgpu-core/27.0.3) | - | MIT OR Apache-2.0 |
-| [wgpu-core-deps-windows-linux-android 27.0.0](https://crates.io/crates/wgpu-core-deps-windows-linux-android/27.0.0) | - | MIT OR Apache-2.0 |
-| [wgpu-hal 27.0.4](https://crates.io/crates/wgpu-hal/27.0.4) | - | MIT OR Apache-2.0 |
-| [wgpu-types 27.0.1](https://crates.io/crates/wgpu-types/27.0.1) | - | MIT OR Apache-2.0 |
+| [wgpu 27.0.1](https://crates.io/crates/wgpu/27.0.1) | W | MIT OR Apache-2.0 |
+| [wgpu-core 27.0.3](https://crates.io/crates/wgpu-core/27.0.3) | W | MIT OR Apache-2.0 |
+| [wgpu-core-deps-windows-linux-android 27.0.0](https://crates.io/crates/wgpu-core-deps-windows-linux-android/27.0.0) | W | MIT OR Apache-2.0 |
+| [wgpu-hal 27.0.4](https://crates.io/crates/wgpu-hal/27.0.4) | W | MIT OR Apache-2.0 |
+| [wgpu-types 27.0.1](https://crates.io/crates/wgpu-types/27.0.1) | W | MIT OR Apache-2.0 |
 | [winapi-util 0.1.11](https://crates.io/crates/winapi-util/0.1.11) | W | Unlicense OR MIT |
+| [windows 0.58.0](https://crates.io/crates/windows/0.58.0) | W | MIT OR Apache-2.0 |
+| [windows-core 0.58.0](https://crates.io/crates/windows-core/0.58.0) | W | MIT OR Apache-2.0 |
+| [windows-implement 0.58.0](https://crates.io/crates/windows-implement/0.58.0) | W | MIT OR Apache-2.0 |
+| [windows-interface 0.58.0](https://crates.io/crates/windows-interface/0.58.0) | W | MIT OR Apache-2.0 |
 | [windows-link 0.2.1](https://crates.io/crates/windows-link/0.2.1) | W | MIT OR Apache-2.0 |
 | [windows-link 0.100.0](https://crates.io/crates/windows-link/0.100.0) | - | MIT OR Apache-2.0 |
 | [windows-link 0.101.0](https://crates.io/crates/windows-link/0.101.0) | W | MIT OR Apache-2.0 |
+| [windows-result 0.2.0](https://crates.io/crates/windows-result/0.2.0) | W | MIT OR Apache-2.0 |
+| [windows-strings 0.1.0](https://crates.io/crates/windows-strings/0.1.0) | W | MIT OR Apache-2.0 |
 | [windows-sys 0.52.0](https://crates.io/crates/windows-sys/0.52.0) | W | MIT OR Apache-2.0 |
 | [windows-sys 0.59.0](https://crates.io/crates/windows-sys/0.59.0) | W | MIT OR Apache-2.0 |
 | [windows-sys 0.61.2](https://crates.io/crates/windows-sys/0.61.2) | W | MIT OR Apache-2.0 |
@@ -321,11 +332,11 @@ L and W cover Linux and Windows trees including build dependencies. A dash marks
 | [xcursor 0.3.12](https://crates.io/crates/xcursor/0.3.12) | L | MIT |
 | [xkbcommon-dl 0.4.2](https://crates.io/crates/xkbcommon-dl/0.4.2) | L | MIT |
 | [xkeysym 0.2.1](https://crates.io/crates/xkeysym/0.2.1) | L | MIT OR Apache-2.0 OR Zlib |
-| [xml-rs 0.8.29](https://crates.io/crates/xml-rs/0.8.29) | LW | MIT |
+| [xml-rs 0.8.29](https://crates.io/crates/xml-rs/0.8.29) | L | MIT |
 | [yoke 0.8.4](https://crates.io/crates/yoke/0.8.4) | LW | Unicode-3.0 |
 | [yoke-derive 0.8.4](https://crates.io/crates/yoke-derive/0.8.4) | LW | Unicode-3.0 |
 | [zerocopy 0.8.66](https://crates.io/crates/zerocopy/0.8.66) | LW | BSD-2-Clause OR Apache-2.0 OR MIT |
-| [zerocopy-derive 0.8.66](https://crates.io/crates/zerocopy-derive/0.8.66) | - | BSD-2-Clause OR Apache-2.0 OR MIT |
+| [zerocopy-derive 0.8.66](https://crates.io/crates/zerocopy-derive/0.8.66) | W | BSD-2-Clause OR Apache-2.0 OR MIT |
 | [zerofrom 0.1.8](https://crates.io/crates/zerofrom/0.1.8) | LW | Unicode-3.0 |
 | [zerofrom-derive 0.1.8](https://crates.io/crates/zerofrom-derive/0.1.8) | LW | Unicode-3.0 |
 | [zerotrie 0.2.5](https://crates.io/crates/zerotrie/0.2.5) | LW | Unicode-3.0 |

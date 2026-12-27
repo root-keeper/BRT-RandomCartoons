@@ -12,6 +12,8 @@ use std::{
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
+    pub adb_path: Option<PathBuf>,
+    pub ffprobe_path: Option<PathBuf>,
     pub language: crate::Language,
     #[serde(alias = "source_dir")]
     pub source: String,
@@ -26,6 +28,8 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             language: Default::default(),
+            adb_path: None,
+            ffprobe_path: None,
             source: String::new(),
             destination: "/sdcard/Movies/RandomCartoons".into(),
             count: 20,

@@ -31,11 +31,15 @@ fn drain(mut pipe: impl Read + Send + 'static) -> mpsc::Receiver<Vec<u8>> {
     recv
 }
 pub type Feed = Box<dyn FnOnce(std::process::ChildStdin) -> Result<String> + Send>;
-pub fn run(
+pub fn run(job: &Job, cmd: Command, feed: Option<Feed>, seconds: u64) -> Result<(String, String)> {
+    monitor(job, cmd, feed, seconds, || {})
+}
+pub fn monitor(
     job: &Job,
     mut cmd: Command,
     feed: Option<Feed>,
     seconds: u64,
+    mut tick: impl FnMut(),
 ) -> Result<(String, String)> {
     let tool = cmd.get_program().to_string_lossy().into_owned();
     if feed.is_some() {
@@ -50,6 +54,7 @@ pub fn run(
         thread::spawn(move || f(stdin))
     });
     let start = Instant::now();
+    let mut last = start;
     loop {
         if let Some(status) = child.try_wait()? {
             let result = writer
@@ -90,11 +95,15 @@ pub fn run(
             job.check()?;
             bail!(msg!("timeout", tool))
         }
+        if last.elapsed() >= Duration::from_millis(300) {
+            tick();
+            last = Instant::now();
+        }
         thread::sleep(Duration::from_millis(25));
     }
 }
-pub fn probe(job: &Job, v: &crate::library::Video) -> Result<()> {
-    let mut c = command("ffprobe");
+pub fn probe(job: &Job, tool: &str, v: &crate::library::Video) -> Result<()> {
+    let mut c = command(tool);
     c.args([
         "-v",
         "error",
