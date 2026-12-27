@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=BRT™ RandomCartoons
+Comment=Send a random video selection to Android
+Exec=brt-randomcartoons
+Icon=brt-randomcartoons
+Terminal=false
+Categories=AudioVideo;Video;

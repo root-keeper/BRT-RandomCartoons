@@ -31,3 +31,14 @@ tmp/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local Rust builds and packaging tools
+/target/
+settings.json
+state.json
+state.bak
+state.lock
+portable.flag
+
+# Local sysroot inputs
+/*.deb
