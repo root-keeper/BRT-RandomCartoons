@@ -1,18 +1,32 @@
 use super::*;
 use eframe::egui::{self, Color32, RichText};
-fn folder(title: &str) -> Result<Option<PathBuf>> {
+fn picker(title: &str, file: bool) -> Result<Option<PathBuf>> {
     #[cfg(windows)]
     {
-        Ok(rfd::FileDialog::new().set_title(title).pick_folder())
+        let dialog = rfd::FileDialog::new().set_title(title);
+        Ok(if file {
+            dialog.add_filter("EXE", &["exe"]).pick_file()
+        } else {
+            dialog.pick_folder()
+        })
     }
     #[cfg(not(windows))]
     {
         let out = process::command("kdialog")
-            .args(["--title", title, "--getexistingdirectory"])
+            .args([
+                "--title",
+                title,
+                if file {
+                    "--getopenfilename"
+                } else {
+                    "--getexistingdirectory"
+                },
+            ])
             .output()
             .or_else(|_| {
                 process::command("zenity")
-                    .args(["--title", title, "--file-selection", "--directory"])
+                    .args(["--title", title, "--file-selection"])
+                    .args((!file).then_some("--directory"))
                     .output()
             })
             .context("folder_dialog")?;
@@ -30,6 +44,9 @@ pub struct App {
     browser_open: bool,
     new_folder: String,
     tab: usize,
+    initial_check: bool,
+    #[cfg(windows)]
+    accepted: bool,
     serial: String,
     clean: bool,
     code: String,
@@ -38,7 +55,7 @@ pub struct App {
 }
 impl App {
     fn choose_local(&self, v: &mut View, key: &str) -> Option<PathBuf> {
-        match folder(self.cfg.language.t(key)) {
+        match picker(self.cfg.language.t(key), key == "select_tool") {
             Ok(selected) => selected,
             Err(e) => {
                 v.status = Message::error(&e);
@@ -58,7 +75,8 @@ impl App {
             job.log(msg!("settings_error").caused(&e));
             Settings::default()
         });
-        Ok(Self {
+        let first_run = !paths.config.exists();
+        let mut app = Self {
             paths,
             cfg,
             job,
@@ -66,18 +84,30 @@ impl App {
             browser_open: false,
             new_folder: String::new(),
             tab: 0,
+            initial_check: first_run,
+            #[cfg(windows)]
+            accepted: false,
             serial: String::new(),
             clean: false,
             code: String::new(),
             pair_port: 0,
             _lock: lock,
-        })
+        };
+        app.launch(Action::Tools);
+        Ok(app)
     }
     fn launch(&mut self, action: Action) {
         let job = self.job.clone();
         let paths = self.paths.clone();
         let cfg = self.cfg.clone();
-        if matches!(action, Action::Connect | Action::Pair(..)) {
+        if matches!(
+            action,
+            Action::Connect | Action::Pair(..) | Action::SetTool(Tool::Adb, _)
+        ) {
+            self.serial.clear();
+        }
+        #[cfg(windows)]
+        if matches!(action, Action::Install(Tool::Adb)) {
             self.serial.clear();
         }
         job.stop.store(false, Ordering::Relaxed);
@@ -92,7 +122,19 @@ impl App {
         }
         self.worker = Some(std::thread::spawn(move || {
             match work(&job, action, cfg, &paths) {
-                Ok(()) => job.status("done"),
+                Ok(()) => {
+                    let mut view = job.view.lock().unwrap();
+                    view.status = if view.status.key == "checking_tools" {
+                        if view.tools.iter().any(|s| s.result.is_err()) {
+                            "tools_pending"
+                        } else {
+                            "tools_ready"
+                        }
+                    } else {
+                        "done"
+                    }
+                    .into();
+                }
                 Err(e) => {
                     let file = job.view.lock().unwrap().progress.file.clone();
                     if !file.is_empty() {
@@ -105,6 +147,75 @@ impl App {
                 }
             }
         }));
+    }
+    fn manager(&mut self, ui: &mut egui::Ui, v: &mut View, action: &mut Option<Action>) {
+        let l = self.cfg.language;
+        ui.horizontal_wrapped(|ui| {
+            if ui.button(l.t("tools")).clicked() {
+                *action = Some(Action::Tools);
+            }
+            ui.label(l.t("tool_hint"));
+        });
+        #[cfg(not(windows))]
+        ui.label(l.t("linux_tools"));
+        for tool in tools::ALL {
+            ui.separator();
+            ui.horizontal_wrapped(|ui| {
+                ui.strong(if tool == Tool::Adb { "ADB" } else { "ffprobe" });
+                ui.label(l.t(if tool == Tool::Adb {
+                    "for_transfer"
+                } else {
+                    "for_metadata"
+                }));
+                if let Some(status) = v.tools.iter().find(|s| s.tool == tool) {
+                    match &status.result {
+                        Ok(version) => {
+                            ui.strong(version);
+                        }
+                        Err(e) => {
+                            ui.colored_label(ui.visuals().error_fg_color, e.render(l));
+                        }
+                    }
+                }
+            });
+            if let Some(p) = v
+                .tools
+                .iter()
+                .find(|s| s.tool == tool)
+                .and_then(|s| s.path.as_ref())
+            {
+                ui.label(p.display().to_string());
+            }
+            ui.horizontal_wrapped(|ui| {
+                if ui.button(l.t("select_tool")).clicked()
+                    && let Some(p) = self.choose_local(v, "select_tool")
+                {
+                    *action = Some(Action::SetTool(tool, Some(p)));
+                }
+                if tool.setting(&mut self.cfg).is_some() && ui.button(l.t("auto_tool")).clicked() {
+                    *action = Some(Action::SetTool(tool, None));
+                }
+            });
+            #[cfg(windows)]
+            if !v.tools.iter().any(|s| s.tool == tool && s.result.is_ok()) {
+                let pkg = tool.package();
+                ui.horizontal_wrapped(|ui| {
+                    ui.hyperlink_to(pkg.label, pkg.terms);
+                    if tool == Tool::Adb {
+                        ui.checkbox(&mut self.accepted, l.t("sdk_accept"));
+                    }
+                    if ui
+                        .add_enabled(
+                            tool != Tool::Adb || self.accepted,
+                            egui::Button::new(l.t("install_tool")),
+                        )
+                        .clicked()
+                    {
+                        *action = Some(Action::Install(tool));
+                    }
+                });
+            }
+        }
     }
     fn transfer(&mut self, ui: &mut egui::Ui, v: &mut View, action: &mut Option<Action>) {
         let l = self.cfg.language;
@@ -321,6 +432,12 @@ impl eframe::App for App {
         }
         let shared = self.job.view.clone();
         let mut v = shared.lock().unwrap();
+        if self.initial_check && !busy {
+            self.initial_check = false;
+            if v.tools.iter().any(|s| s.result.is_err()) {
+                self.tab = 3;
+            }
+        }
         if let Some(cfg) = v.config.take() {
             self.cfg = cfg;
         }
@@ -337,9 +454,14 @@ impl eframe::App for App {
             ui.horizontal_wrapped(|ui| {
                 ui.heading(RichText::new("BRT™ RandomCartoons").strong());
                 ui.weak(env!("CARGO_PKG_VERSION"));
-                for (n, title) in [l.t("transfer"), l.t("history"), l.t("settings")]
-                    .iter()
-                    .enumerate()
+                for (n, title) in [
+                    l.t("transfer"),
+                    l.t("history"),
+                    l.t("settings"),
+                    l.t("manager"),
+                ]
+                .iter()
+                .enumerate()
                 {
                     ui.selectable_value(&mut self.tab, n, *title);
                 }
@@ -347,6 +469,7 @@ impl eframe::App for App {
             ui.separator();
             egui::ScrollArea::vertical().id_salt("body").show(ui, |ui| {
                 ui.add_enabled_ui(!busy, |ui| match self.tab {
+                    3 => self.manager(ui, &mut v, &mut action),
                     0 => self.transfer(ui, &mut v, &mut action),
                     1 => {
                         ui.heading(format!("{} {}", l.t("cycle"), v.history.cycle));
@@ -411,6 +534,7 @@ impl eframe::App for App {
                         ));
                         ui.horizontal_wrapped(|ui| {
                             if ui.button(l.t("tools")).clicked() {
+                                self.tab = 3;
                                 action = Some(Action::Tools);
                             }
                             if ui.button(l.t("import")).clicked()

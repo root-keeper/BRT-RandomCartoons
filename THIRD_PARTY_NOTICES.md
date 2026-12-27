@@ -16,3 +16,10 @@ No Android SDK, adb, ffprobe, FFmpeg, Python runtime, KDialog or Zenity is inclu
 * The Linux review environment had Debian adb 1:34.0.5-13. Its package copyright lists Apache-2.0 and additional BSD, Expat and other notices. This does not establish licensing for an unrelated Windows build.
 * Debian ffmpeg 7:9.1-3+b1 reports --enable-gpl and GPL version 2 or later in ffprobe -L. Other builds vary. See [FFmpeg licensing](https://ffmpeg.org/legal.html). Review exact binaries, configuration, libraries and corresponding source obligations before considering any future redistribution.
 * The archived Python code imports Rich, PyYAML and python-dotenv. Versions and original PyInstaller and Inno Setup toolchains are unpinned. None is distributed with the Rust packages.
+
+## Optional Windows downloads
+
+The user initiates each download directly from its provider. No archive or extracted tool is redistributed in the application. Review the upstream terms before use. Do not include downloaded tools in a redistributed portable profile.
+
+* [Google Platform-Tools 37.0.4](https://developer.android.com/tools/releases/platform-tools) requires agreement to the [Android SDK terms](https://developer.android.com/studio/terms). The app retains the archive contents including notices. The SHA-256 pin is from the [WinGet manifest](https://github.com/microsoft/winget-pkgs/blob/master/manifests/g/Google/PlatformTools/37.0.4/Google.PlatformTools.installer.yaml). The reviewed ZIP also matched the SHA-1 value in [Google SDK metadata](https://dl.google.com/android/repository/repository2-3.xml).
+* [Gyan FFmpeg 9.1 Essentials](https://www.gyan.dev/ffmpeg/builds/) is a Windows build listed by [FFmpeg](https://ffmpeg.org/download.html). The app uses the [provider's SHA-256](https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip.sha256) and keeps the GPLv3 license file alongside the extracted bin directory. See the provider for build details and source links.

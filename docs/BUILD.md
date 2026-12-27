@@ -36,10 +36,10 @@ dpkg-deb -x libc6_2.35-0ubuntu3.20_amd64.deb target/jammy
 dpkg-deb -x libc6-dev_2.35-0ubuntu3.20_amd64.deb target/jammy
 ln -sfn ../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 target/jammy/lib64/ld-linux-x86-64.so.2
 bash packaging/build.sh
-(cd dist/v0.2.0-preview && sha256sum -c SHA256SUMS)
+(cd dist/v0.2.1-preview && sha256sum -c SHA256SUMS)
 ```
 
-Use a clean checkout for distribution. Review the regenerated dependency inventory and target/legal before shipping. Keep legal materials with any standalone binary. The script creates an amd64 DEB, a portable ZIP and an NSIS per-user installer in dist/v0.2.0-preview alongside standalone binaries and a licenses archive. The Linux link step uses the extracted sysroot without replacing host libraries. Debian encodes the prerelease as 0.2.0~preview to sort before 0.2.0. The desktop entry and icon are installed under /usr/share. The DEB derives its libc floor from the built binary. Build on the oldest supported system and test there before expanding compatibility claims. AppImage and Flatpak are deferred because external tool access and USB permissions would need separate validation.
+Use a clean checkout for distribution. Review the regenerated dependency inventory and target/legal before shipping. Keep legal materials with any standalone binary. The script creates an amd64 DEB, a portable ZIP and an NSIS per-user installer in dist/v0.2.1-preview alongside standalone binaries and a licenses archive. The Linux link step uses the extracted sysroot without replacing host libraries. Debian encodes the prerelease as 0.2.1~preview to sort before 0.2.1. The desktop entry and icon are installed under /usr/share. The DEB derives its libc floor from the built binary. Build on the oldest supported system and test there before expanding compatibility claims. AppImage and Flatpak are deferred because external tool access and USB permissions would need separate validation.
 
 ## Acceptance checklist
 
@@ -48,3 +48,17 @@ Use a clean checkout for distribution. Review the regenerated dependency invento
 3. With explicit permission use disposable Android test directories only. Exercise a USB device, Android 8 TCP/IP and modern pairing with separate ports. Check offline, unauthorized and multiple devices.
 4. Interrupt a write and each side of publication. Check preserved history, hash failures, storage exhaustion, unsupported shell commands, rename behavior and unchanged unrelated files. Confirm media visibility in the intended player.
 5. Repeat the dependency and license review, inspect package contents for private data and verify checksums. Sign release artifacts if appropriate. Publish only after owner approval.
+
+## Windows 11 regression checks
+
+Run in an interactive desktop session. Start with a new writable portable folder and no adb or ffprobe on PATH. Check the Tools page before installing anything. Test cancellation, an unavailable network and a successful retry. Confirm the SDK terms control gates the Google download. Compare the selected versions and executable paths after restarting. Change PATH for a single child process to test discovery without changing the user environment.
+
+Build the Windows mock from the repository root with the following command on a configured cross-build host.
+
+```sh
+rustc --edition 2024 --target x86_64-pc-windows-gnu tests/fixtures/windows_adb.rs -o target/adb.exe
+```
+
+Copy it to a disposable writable directory. Select it as ADB in Tools and select a real ffprobe. Use two generated clips and disable optional remote SHA-256 verification and cleanup. Refresh USB, select fixture and browse the simulated removable volume. Send both files. Compare the received files under mock-output with the originals and inspect calls.txt for console presence. Use a fresh fixture directory for each run. The mock records commands and bytes, simulates publication and never executes shell text. It cannot validate Android permissions or USB drivers. Restore automatic detection afterward.
+
+For a new download pin, check the exact versioned URL against the upstream source and compare the entire ZIP digest with the linked provider metadata in THIRD_PARTY_NOTICES.md. Verify the archive layout, binary versions and license files. Update the package definition, size, digest and documentation together. A changed archive must fail closed until reviewed.
